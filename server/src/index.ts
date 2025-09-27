@@ -1,6 +1,8 @@
 import { group } from "console";
 import express from "express";
 import type { Request, Response } from "express";
+import decksRoute from "./routes/flashcard.route";
+
 
 import groupRoute from "./routes/group.route";
 import noteRoute from "./routes/notes.route";
@@ -12,10 +14,9 @@ import dotenv from "dotenv";
 import { ConnectDb } from "./config/dbconn.js";
 import cookieParser from 'cookie-parser';
 
-import { AuthRoute } from './routes/AuthRouter';
 
-import dotenv from 'dotenv';
-import { ConnectDb } from "./config/dbconn";
+
+
 import { UserRoute } from "./routes/UsersRoute";
 
 
@@ -40,6 +41,7 @@ app.use("/api/auth", AuthRoute);
 app.use('/api/auth',AuthRoute)
 app.use('/api/users',UserRoute)
 
+app.use("/api/decks", decksRoute);
 ConnectDb()
 
 
